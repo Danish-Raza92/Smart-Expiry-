@@ -119,11 +119,19 @@ public class RegisterActivity extends AppCompatActivity {
 
         // If Validation Succeeds
         if (isValid) {
-            Toast.makeText(this, getString(R.string.msg_register_success), Toast.LENGTH_LONG).show();
-            // Navigate back to LoginActivity using Explicit Intent
-            Intent intent = new Intent(RegisterActivity.this, LoginActivity.class);
-            startActivity(intent);
-            finish();
+            DatabaseHelper db = new DatabaseHelper(this);
+            boolean success = db.registerUser(new User(name, email, password));
+            if (success) {
+                SessionManager sessionManager = new SessionManager(this);
+                sessionManager.createSession(email, name);
+                Toast.makeText(this, "Registration successful! Welcome " + name, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(RegisterActivity.this, DashboardActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            } else {
+                tilEmail.setError("Email already registered. Please login.");
+            }
         }
     }
 }

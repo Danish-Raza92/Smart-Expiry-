@@ -3,6 +3,7 @@ package com.example.smartexpiry;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +17,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     private MaterialCardView cardAllItems, cardExpiringSoon, cardAddItem, cardCategories, cardNotifications, cardProfile;
     private ImageView btnHeaderProfile;
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +30,12 @@ public class DashboardActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        sessionManager = new SessionManager(this);
+        TextView tvWelcome = findViewById(R.id.tv_dash_welcome);
+        if (tvWelcome != null) {
+            tvWelcome.setText("Hello, " + sessionManager.getUserName() + "!");
+        }
 
         // Initialize Views
         initViews();

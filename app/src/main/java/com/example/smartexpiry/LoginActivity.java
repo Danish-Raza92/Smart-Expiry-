@@ -36,6 +36,15 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Check if user already logged in
+        SessionManager sessionManager = new SessionManager(this);
+        if (sessionManager.isLoggedIn()) {
+            Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
+
         // Initialize Views
         initViews();
 
@@ -98,12 +107,22 @@ public class LoginActivity extends AppCompatActivity {
             isValid = false;
         }
 
-        // If validation succeeds -> Navigate to Dashboard (Simulated Authentication)
+        // If validation succeeds -> Verify from Database and Navigate
         if (isValid) {
-            Toast.makeText(this, getString(R.string.msg_login_success), Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
-            startActivity(intent);
-            finish();
+            DatabaseHelper db = new DatabaseHelper(this);
+            User user = db.loginUser(email, password);
+            if (user != null) {
+                SessionManager sm = new SessionManager(this);
+                sm.createSession(user.getEmail(), user.getName());
+                Toast.makeText(this, getString(R.string.msg_login_success), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(LoginActivity.this, DashboardActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            } else {
+                Toast.makeText(this, "Invalid Email or Password", Toast.LENGTH_SHORT).show();
+                tilEmail.setError("Check email or password");
+            }
         }
     }
 }

@@ -3,6 +3,7 @@
     <string name="splash_tagline">Smart tracking for your expiring items</string>
     <string name="splash_version">Version 1.0</string>
     <string name="logo_description">Smart Expiry App Logo</string>
+    <string name="btn_back_desc">Back</string>
 
     <!-- Login Screen Strings -->
     <string name="title_login">Login</string>

@@ -27,11 +27,17 @@ public class SplashActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Navigate to LoginActivity after delay using Explicit Intent
+        // Navigate based on Session status after delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            Intent intent = new Intent(SplashActivity.this, LoginActivity.class);
+            SessionManager sessionManager = new SessionManager(SplashActivity.this);
+            Intent intent;
+            if (sessionManager.isLoggedIn()) {
+                intent = new Intent(SplashActivity.this, DashboardActivity.class);
+            } else {
+                intent = new Intent(SplashActivity.this, LoginActivity.class);
+            }
             startActivity(intent);
-            finish(); // Close SplashActivity so user cannot navigate back to it
+            finish(); // Close SplashActivity
         }, SPLASH_DELAY_MS);
     }
 }
